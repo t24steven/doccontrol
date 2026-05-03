@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DocControl – Detalle del documento</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Barra de navegación -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <div class="nav-brand-icon">📄</div>
+      <a href="dashboard.html">DocControl</a>
+    </div>
+    <div class="nav-right">
+      <span id="userName" class="nav-user"></span>
+      <button class="btn btn-outline btn-sm" id="logoutBtn">Salir</button>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="dashboard.html">← Todos los documentos</a>
+    </div>
+
+    <!-- Encabezado del documento -->
+    <div class="doc-header">
+      <div class="doc-title-section">
+        <h2 id="docName">Cargando...</h2>
+        <p id="docDescription" class="doc-desc"></p>
+        <div class="doc-meta">
+          <span id="docCreator"></span>
+          <span id="docCreatedAt"></span>
+          <span class="version-badge" id="currentVersion"></span>
+        </div>
+      </div>
+      <div>
+        <button class="btn btn-primary" id="uploadVersionBtn">⬆ Nueva versión</button>
+      </div>
+    </div>
+
+    <!-- Historial de versiones -->
+    <div class="versions-section">
+      <div class="versions-section-header">
+        <h3>Historial de versiones</h3>
+        <span class="versions-count" id="versionsCount"></span>
+      </div>
+      <div id="versionsTable">
+        <div class="loading">Cargando historial...</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── Modal: Subir nueva versión ── -->
+  <div class="modal-overlay hidden" id="uploadModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>⬆ Subir Nueva Versión</h3>
+        <button class="modal-close" id="closeUploadModal">✕</button>
+      </div>
+      <form id="uploadForm">
+        <div class="form-group">
+          <label>Archivo</label>
+          <input type="file" id="versionFile" required>
+        </div>
+        <div class="form-group">
+          <label>Comentario de cambios</label>
+          <textarea id="versionComment" rows="3" placeholder="¿Qué cambios realizaste en esta versión?" required></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="cancelUpload">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="uploadSubmit">Subir versión</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── Modal: Confirmar restaurar versión ── -->
+  <div class="modal-overlay hidden" id="restoreModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>♻ Restaurar Versión</h3>
+        <button class="modal-close" id="closeRestoreModal">✕</button>
+      </div>
+      <p>
+        ¿Deseas restaurar la <strong id="restoreLabel"></strong>?<br>
+        Se creará una nueva versión con el contenido de esa versión anterior.
+      </p>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="cancelRestore">Cancelar</button>
+        <button class="btn btn-warning" id="confirmRestore">♻ Restaurar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/document.js"></script>
+</body>
+</html>

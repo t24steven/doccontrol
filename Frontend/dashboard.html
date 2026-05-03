@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DocControl – Mis Documentos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Barra de navegación -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <div class="nav-brand-icon">📄</div>
+      DocControl
+    </div>
+    <div class="nav-right">
+      <span id="userName" class="nav-user"></span>
+      <button class="btn btn-outline btn-sm" id="logoutBtn">Salir</button>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- Encabezado de página -->
+    <div class="page-header">
+      <h2>Mis Documentos</h2>
+      <button class="btn btn-primary" id="newDocBtn">+ Nuevo Documento</button>
+    </div>
+
+    <!-- Búsqueda -->
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="🔍  Buscar por nombre o descripción...">
+    </div>
+
+    <!-- Grid de documentos -->
+    <div id="documentsGrid" class="documents-grid">
+      <div class="loading">Cargando documentos...</div>
+    </div>
+
+  </div>
+
+  <!-- ── Modal: Nuevo documento ── -->
+  <div class="modal-overlay hidden" id="newDocModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>📝 Nuevo Documento</h3>
+        <button class="modal-close" id="closeModal">✕</button>
+      </div>
+      <form id="newDocForm">
+        <div class="form-group">
+          <label>Nombre del documento</label>
+          <input type="text" id="docName" placeholder="Ej: Contrato de servicio 2026" required>
+        </div>
+        <div class="form-group">
+          <label>Descripción <small style="display:inline;font-weight:400">(opcional)</small></label>
+          <textarea id="docDesc" rows="3" placeholder="Breve descripción del documento..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Archivo inicial <small style="display:inline;font-weight:400">(opcional)</small></label>
+          <input type="file" id="docFile">
+        </div>
+        <div class="form-group">
+          <label>Comentario de la versión</label>
+          <input type="text" id="docComment" value="Versión inicial">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="cancelModal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Crear documento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
